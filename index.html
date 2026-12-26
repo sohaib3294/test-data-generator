@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Data Generator — reproducible QA test data</title>
+  <meta name="description" content="Generate reproducible fake user data for manual and automated testing, plus a ready-made edge-case checklist. Export CSV or JSON." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Test Data Generator</h1>
+    <p>Fake user data for QA testing — <strong>seeded</strong>, so the same seed always
+       produces the same dataset and a bug stays reproducible.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="options-heading">
+      <h2 id="options-heading">1. Choose your data</h2>
+      <div class="controls">
+        <label>
+          Rows (1–500)
+          <input id="count" type="number" min="1" max="500" value="10" />
+        </label>
+        <label>
+          Seed
+          <input id="seed" type="number" min="0" value="42" />
+        </label>
+        <button id="random-seed" type="button" class="btn btn-ghost">Random seed</button>
+      </div>
+
+      <fieldset class="fields">
+        <legend>Fields</legend>
+        <div id="field-list"></div>
+      </fieldset>
+
+      <p id="error" class="error" role="alert" hidden></p>
+      <button id="generate" type="button" class="btn btn-primary">Generate data</button>
+    </section>
+
+    <section class="panel" aria-labelledby="result-heading">
+      <h2 id="result-heading">2. Preview &amp; export</h2>
+      <p id="status" class="status" aria-live="polite">No data yet — generate some above.</p>
+      <div class="export-row">
+        <button id="copy-csv" type="button" class="btn" disabled>Copy CSV</button>
+        <button id="download-csv" type="button" class="btn" disabled>Download CSV</button>
+        <button id="copy-json" type="button" class="btn" disabled>Copy JSON</button>
+        <button id="download-json" type="button" class="btn" disabled>Download JSON</button>
+      </div>
+      <div class="table-wrap">
+        <table id="preview"></table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="edge-heading">
+      <h2 id="edge-heading">3. Edge-case checklist</h2>
+      <p>Values every tester should try in a form field. Click <em>Copy</em> and paste
+         into the app under test — each row says which bug it is hunting for.</p>
+      <div class="table-wrap">
+        <table id="edge-cases">
+          <thead>
+            <tr><th>Case</th><th>Value</th><th>Bug it hunts</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by Sohaib bin Naseer · Vanilla HTML/CSS/JS · All data is fake and generated locally in your browser.</p>
+  </footer>
+
+  <script src="logic.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
